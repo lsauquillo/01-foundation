@@ -14,6 +14,14 @@ interface PokemonDetail {
   name: string;
   sprites: {
     front_default: string;
+    other: {
+      home: {
+        front_default: string | null;
+      };
+      "official-artwork": {
+        front_default: string | null;
+      };
+    };
   };
 }
 
@@ -21,7 +29,7 @@ const respuesta = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20");
 const data: PokemonResponse = await respuesta.json();
 
 // ver lo que devuelve la API
-console.log(data);
+// console.log(data);
 
 const pokemons = await Promise.all(
   data.results.map(async (pokemon) => {
@@ -29,14 +37,17 @@ const pokemons = await Promise.all(
     const detail: PokemonDetail = await res.json();
 
     return {
-      name: pokemon.name,
-      image: detail.sprites.front_default,
-    };
+  name: pokemon.name,
+  image:
+    detail.sprites.other.home.front_default ??
+    detail.sprites.other["official-artwork"].front_default ??
+    detail.sprites.front_default,
+};
   }),
 );
 
 // ver lo que devuelve la API de detalle
-console.log(pokemons);
+// console.log(pokemons);
 ---
 
 <MainLayout title="Pokemon">
@@ -48,7 +59,9 @@ console.log(pokemons);
       >
         {
           pokemons.map((pokemon) => (
-            <li class="mx-auto w-28 rounded-lg bg-slate-700 p-2 text-center shadow">
+            <li             
+             transition:name={`card-${pokemon.name}`}
+             class="mx-auto w-28 rounded-lg bg-slate-700 p-2 text-center shadow">
               <img
                 src={pokemon.image}
                 alt={pokemon.name}

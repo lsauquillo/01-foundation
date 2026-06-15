@@ -68,6 +68,7 @@ const image =
 
 const audio = pokemon.cries.latest;
 ---
+      name={pokemon.name}
 
 <MainLayout title={pokemon.name}>
   <section class="flex min-h-[80vh] items-center justify-center p-6">
@@ -77,6 +78,7 @@ const audio = pokemon.cries.latest;
       audio={audio}
       height={pokemon.height}
       weight={pokemon.weight}
+      transitionName={transitionName}
     />
   </section>
 </MainLayout>

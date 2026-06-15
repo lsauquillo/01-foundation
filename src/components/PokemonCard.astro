@@ -5,21 +5,26 @@ interface Props {
   audio: string;
   height: number;
   weight: number;
+  transitionName: string;
 }
 
-const { name, image, audio, height, weight } = Astro.props;
+const { name, image, audio, height, weight, transitionName } = Astro.props;
 ---
 
-<article class="mx-auto max-w-md rounded-3xl bg-slate-700 p-8 text-center shadow-2xl">
+<article
+  transition:name={`card-${name}`}
+  class="mx-auto max-w-md rounded-3xl bg-slate-700 p-8 shadow-2xl"
+>
   <h1 class="mb-6 text-4xl font-bold capitalize">
     {name}
   </h1>
 
   <img
-    src={image}
-    alt={name}
-    class="mx-auto h-76 w-76 object-contain"
-  />
+  src={image}
+  alt={name}
+  transition:name={transitionName}
+  class="mx-auto h-80 w-80 object-contain"
+/>
 
   <div class="mt-6 space-y-2 text-lg">
     <p>Altura: {height}</p>
