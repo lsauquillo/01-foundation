@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   viewBox="0 0 1920 1080"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   sodipodi:docname="404.svg"
+   width="1920"
+   height="1080"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     showguides="true"
+     inkscape:zoom="0.95533072"
+     inkscape:cx="670.97183"
+     inkscape:cy="401.43166"
+     inkscape:window-width="1854"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g274" />
+  <defs
+     id="defs2">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient925">
+      <stop
+         style="stop-color:#020617;stop-opacity:1;"
+         offset="0"
+         id="stop921" />
+      <stop
+         style="stop-color:#1e1b4b;stop-opacity:0.53333336;"
+         offset="0.46388057"
+         id="stop929" />
+      <stop
+         style="stop-color:#000000;stop-opacity:0;"
+         offset="1"
+         id="stop923" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient925"
+       id="linearGradient927"
+       x1="7.0643907"
+       y1="540.81879"
+       x2="1927.0645"
+       y2="540.81879"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-193.46908,-54.665459)">
+    <g
+       id="g274"
+       transform="translate(186.40469,53.846699)">
+      <g
+         id="g483">
+        <rect
+           style="opacity:0.921353;fill:url(#linearGradient927);fill-opacity:1;stroke-width:0.264583"
+           id="rect844"
+           width="1920"
+           height="1080"
+           x="7.0643907"
+           y="0.81875992" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path291"
+           cx="81.449646"
+           cy="57.601955"
+           rx="0.87361461"
+           ry="0.74356687" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path318"
+           cx="118.47652"
+           cy="133.35016"
+           rx="0.69919765"
+           ry="0.57297486" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path320"
+           cx="83.743073"
+           cy="218.98044"
+           rx="1.4810139"
+           ry="0.99142247" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path326"
+           cx="194.40373"
+           cy="87.868645"
+           rx="0.83460027"
+           ry="0.73209208" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path328"
+           cx="262.15704"
+           cy="119.48171"
+           rx="1.0472665"
+           ry="0.46970171" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffff00;stroke-width:0.264583"
+           id="path384"
+           cx="328.93454"
+           cy="61.035515"
+           rx="0.76595283"
+           ry="0.62801635" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffff00;stroke-width:0.264583"
+           id="path389"
+           cx="307.93954"
+           cy="204.12805"
+           rx="0.77298486"
+           ry="0.43220079" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path391"
+           cx="213.30164"
+           cy="244.09067"
+           rx="0.69887787"
+           ry="0.89307076" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path393"
+           cx="388.55011"
+           cy="119.44915"
+           rx="0.88603866"
+           ry="0.47331128" />
+        <ellipse
+           style="opacity:0.921353;fill:#ffffff;stroke-width:0.264583"
+           id="path395"
+           cx="385.8298"
+           cy="168.70113"
+           rx="1.1278331"
+           ry="0.8373552" />
+      </g>
+    </g>
+  </g>
+</svg>

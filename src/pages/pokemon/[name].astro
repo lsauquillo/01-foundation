@@ -1,0 +1,82 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PokemonCard from "../../components/PokemonCard.astro";
+
+interface PokemonListItem {
+  name: string;
+  url: string;
+}
+
+interface PokemonListResponse {
+  results: PokemonListItem[];
+}
+
+interface PokemonDetail {
+  name: string;
+  height: number;
+  weight: number;
+
+  sprites: {
+    front_default: string;
+
+    other: {
+      home: {
+        front_default: string | null;
+      };
+
+      "official-artwork": {
+        front_default: string | null;
+      };
+    };
+  };
+
+  cries: {
+    latest: string;
+    legacy: string;
+  };
+}
+
+export async function getStaticPaths() {
+  const respuesta = await fetch(
+    "https://pokeapi.co/api/v2/pokemon?limit=20"
+  );
+
+  const data: PokemonListResponse = await respuesta.json();
+
+  return data.results.map((pokemon) => ({
+    params: {
+      name: pokemon.name,
+    },
+  }));
+}
+
+const { name } = Astro.params;
+
+const respuesta = await fetch(
+  `https://pokeapi.co/api/v2/pokemon/${name}`
+);
+
+const pokemon: PokemonDetail = await respuesta.json();
+
+const transitionName = `pokemon-${pokemon.name}`;
+
+const image =
+  pokemon.sprites.other.home.front_default ??
+  pokemon.sprites.other["official-artwork"].front_default ??
+  pokemon.sprites.front_default;
+
+
+const audio = pokemon.cries.latest;
+---
+
+<MainLayout title={pokemon.name}>
+  <section class="flex min-h-[80vh] items-center justify-center p-6">
+    <PokemonCard
+      name={pokemon.name}
+      image={image}
+      audio={audio}
+      height={pokemon.height}
+      weight={pokemon.weight}
+    />
+  </section>
+</MainLayout>

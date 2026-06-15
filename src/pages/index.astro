@@ -1,17 +1,30 @@
 ---
-
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/global.css";
+const name = "Luis García Sauquillo";
+const title = "Home Page";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout title="Página de Inicio">
+  <h1 class="text-3xl text-center mt-34 text-bold">{name}</h1>
+  <div class="flex items-center justify-center ">
+    <div class="text-center mt-7">
+      <p>Welcome to your new Astro site!</p>
+      <p>Creado fecha y hora: {new Date().toLocaleString("es-ES")}</p>
+      <p>Hora actual: <span id="reloj"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const reloj = document.getElementById("reloj") as HTMLSpanElement;
+
+    function actualizarHora() {
+      reloj.textContent = new Date().toLocaleTimeString("es-ES");
+    }
+
+    actualizarHora();
+    setInterval(actualizarHora, 1000);
+  </script>
+</MainLayout>
+
+

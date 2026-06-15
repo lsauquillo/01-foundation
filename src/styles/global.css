@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* @keyframes rocket-float { */
+  /* 0% { */
+    /* transform: translateY(0); */
+  /* } */
+/*  */
+  /* 50% { */
+    /* transform: translateY(-80px); */
+  /* } */
+/*  */
+  /* 100% { */
+    /* transform: translateY(-160px); */
+  /* } */
+/* } */
+/*  */
+/* .animate-rocket { */
+  /* animation: rocket-float 12s linear infinite; */
+/* } */ 
+
+@keyframes rocket-launch {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(60vw, -50vh) scale(0.3);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate(70vw, -60vh) scale(0.00);
+    opacity: 0;
+  }
+}
+
+.animate-rocket {
+  animation: rocket-launch 20s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 9999px;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}

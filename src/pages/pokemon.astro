@@ -1,0 +1,75 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+interface Pokemon {
+  name: string;
+  url: string;
+}
+
+interface PokemonResponse {
+  results: Pokemon[];
+}
+
+interface PokemonDetail {
+  name: string;
+  sprites: {
+    front_default: string;
+  };
+}
+
+const respuesta = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20");
+const data: PokemonResponse = await respuesta.json();
+
+// ver lo que devuelve la API
+console.log(data);
+
+const pokemons = await Promise.all(
+  data.results.map(async (pokemon) => {
+    const res = await fetch(pokemon.url);
+    const detail: PokemonDetail = await res.json();
+
+    return {
+      name: pokemon.name,
+      image: detail.sprites.front_default,
+    };
+  }),
+);
+
+// ver lo que devuelve la API de detalle
+console.log(pokemons);
+---
+
+<MainLayout title="Pokemon">
+  <section class="p-50">
+    <h1 class="mb-6 text-3xl text-center font-bold">Elija su Pokémon</h1>
+    <div class="mx-auto max-w-[576px]">
+      <ul
+        class="grid grid-cols-[repeat(auto-fit,minmax(96px,96px))] justify-center gap-6"
+      >
+        {
+          pokemons.map((pokemon) => (
+            <li class="mx-auto w-28 rounded-lg bg-slate-700 p-2 text-center shadow">
+              <img
+                src={pokemon.image}
+                alt={pokemon.name}
+                transition:name={`pokemon-${pokemon.name}`}
+                class="mx-auto h-12 w-12 object-contain"
+              />
+
+              <h2 class="mt-2 text-sm font-semibold capitalize">
+                {pokemon.name}
+              </h2>
+
+              <a
+                href={`/pokemon/${pokemon.name}`}
+                class="mt-2 inline-block text-blue-300 hover:underline"
+              >
+                Ver detalle
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</MainLayout>

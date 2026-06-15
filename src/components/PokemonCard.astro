@@ -1,0 +1,40 @@
+---
+interface Props {
+  name: string;
+  image: string;
+  audio: string;
+  height: number;
+  weight: number;
+}
+
+const { name, image, audio, height, weight } = Astro.props;
+---
+
+<article class="mx-auto max-w-md rounded-3xl bg-slate-700 p-8 text-center shadow-2xl">
+  <h1 class="mb-6 text-4xl font-bold capitalize">
+    {name}
+  </h1>
+
+  <img
+    src={image}
+    alt={name}
+    class="mx-auto h-76 w-76 object-contain"
+  />
+
+  <div class="mt-6 space-y-2 text-lg">
+    <p>Altura: {height}</p>
+    <p>Peso: {weight}</p>
+  </div>
+
+  <audio controls class="mt-6 w-full">
+    <source src={audio} type="audio/ogg" />
+    Tu navegador no soporta audio.
+  </audio>
+
+  <a
+    href="/pokemon"
+    class="mt-6 inline-block rounded-xl bg-blue-500 px-5 py-3 font-semibold text-white hover:bg-blue-600"
+  >
+    Volver
+  </a>
+</article>
