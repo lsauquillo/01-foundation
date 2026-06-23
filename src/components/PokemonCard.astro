@@ -36,10 +36,10 @@ const { name, image, audio, height, weight, transitionName } = Astro.props;
     Tu navegador no soporta audio.
   </audio>
 
-  <a
-    href="/pokemon"
-    class="mt-6 inline-block rounded-xl bg-blue-500 px-5 py-3 font-semibold text-white hover:bg-blue-600"
-  >
-    Volver
-  </a>
+ <button
+  onclick="history.back()"
+  class="mt-6 inline-block rounded-xl bg-blue-500 px-5 py-3 font-semibold text-white hover:bg-blue-600"
+>
+  Volver
+</button>
 </article>

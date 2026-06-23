@@ -1,0 +1,127 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+
+interface PokemonListItem {
+  name: string;
+  url: string;
+}
+
+interface PokemonListResponse {
+  results: PokemonListItem[];
+}
+
+interface PokemonDetail {
+  name: string;
+  sprites: {
+    front_default: string;
+    other: {
+      home: {
+        front_default: string | null;
+      };
+      "official-artwork": {
+        front_default: string | null;
+      };
+    };
+  };
+}
+
+interface PokemonWithImage {
+  name: string;
+  image: string;
+}
+
+export async function getStaticPaths() {
+  return Array.from({ length: 5 }, (_, i) => ({
+    params: {
+      page: String(i + 1),
+    },
+  }));
+}
+
+const { page } = Astro.params;
+
+const currentPage = Number(page);
+const limit = 20;
+const totalPages = 5;
+const offset = (currentPage - 1) * limit;
+
+const respuesta = await fetch(
+  `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`,
+);
+
+const data: PokemonListResponse = await respuesta.json();
+
+const pokemons: PokemonWithImage[] = await Promise.all(
+  data.results.map(async (pokemon) => {
+    const res = await fetch(pokemon.url);
+    const detail: PokemonDetail = await res.json();
+
+    return {
+      name: pokemon.name,
+      image:
+        detail.sprites.other.home.front_default ??
+        detail.sprites.other["official-artwork"].front_default ??
+        detail.sprites.front_default,
+    };
+  }),
+);
+---
+
+<MainLayout title={`Pokémon página ${currentPage}`}>
+  <section class="p-6">
+    <h1 class="mb-6 text-3xl font-bold">
+      Pokémon - Página {currentPage}
+    </h1>
+    <div class="mx-auto max-w-xl">
+      <ul
+        class="grid grid-cols-[repeat(auto-fit,minmax(96px,96px))] justify-center gap-6"
+      >
+        {
+          pokemons.map((pokemon) => (
+            <li class="rounded-lg border border-slate-500 bg-slate-700 p-1 text-center">
+              <img
+                src={pokemon.image}
+                alt={pokemon.name}
+                class="mx-auto h-12 w-12 object-contain"
+                transition:name={`pokemon-${pokemon.name}`}
+              />
+
+              <h2 class="text-xs font-semibold capitalize">{pokemon.name}</h2>
+
+              <a
+                href={`/pokemon/${pokemon.name}`}
+                class="text-xs text-blue-300 hover:underline"
+              >
+                Ver
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-4">
+      {
+        currentPage > 1 && (
+          <a
+            href={`/pokemon/page/${currentPage - 1}`}
+            class="rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+          >
+            Anterior
+          </a>
+        )
+      }
+
+      {
+        currentPage < totalPages && (
+          <a
+            href={`/pokemon/page/${currentPage + 1}`}
+            class="rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+          >
+            Siguiente
+          </a>
+        )
+      }
+    </div>
+  </section>
+</MainLayout>

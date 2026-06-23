@@ -38,7 +38,7 @@ interface PokemonDetail {
 
 export async function getStaticPaths() {
   const respuesta = await fetch(
-    "https://pokeapi.co/api/v2/pokemon?limit=20"
+    "https://pokeapi.co/api/v2/pokemon?limit=100"
   );
 
   const data: PokemonListResponse = await respuesta.json();
